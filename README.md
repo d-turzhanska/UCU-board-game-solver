@@ -2,6 +2,8 @@
 A Python implementation of a generalized Tic-Tac-Toe game with a bot that uses the Minimax algorithm with alpha-beta pruning to find the best moves.
 
 ## Overview
+Group project for the Discrete Mathematics course at the Ukrainian Catholic University (UCU).
+
 This project explores various mathematical concepts to optimize the Tic-Tac-Toe game on both regular m * n and toroidal boards.
 By combining group theory, combinatorics, and the Minimax algorithm, we aim to develop a bot that analyzes each game position only once up to symmetry and finds the optimal move.
 ### Project Objectives
@@ -25,6 +27,8 @@ By combining group theory, combinatorics, and the Minimax algorithm, we aim to d
 
 ## Requirements
 
+Python 3.10+ (tested on Python 3.14).
+
 ```
 pygame-ce
 pyvista
@@ -35,10 +39,14 @@ graphviz
 Install dependencies:
 
 ```bash
+git clone https://github.com/d-turzhanska/UCU-board-game-solver.git
+cd UCU-board-game-solver
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-For game tree visualization, install Graphviz:
+The `graphviz` Python package needs the system Graphviz (`dot`) to be installed. Without it, `--graph` fails with `ExecutableNotFound`. Install Graphviz:
 
 **Linux:**
 ```bash
@@ -70,11 +78,11 @@ winget install Graphviz.Graphviz
 | `--graph` | Show the game tree |
 | `--depth` | Limit the search depth |
 | `--a` | Number of X symbols for Polya's theorem |
-| `--b` | Number of O symbols for P0lya's theorem |
+| `--b` | Number of O symbols for Polya's theorem |
 
 The arguments `--m`, `--n` and `--k` are required.
 All other arguments are optional.
-Full traversal is performed only for boards with up to 16 cells.
+Full traversal is performed only for boards with up to 16 cells. For a 4 * 4 board it can take about 2 minutes before the game starts.
 For toroidal boards, m and n must be at least 3, and k must not exceed min(m, n).
 With a limited search depth, the bot may not find the optimal move.
 
@@ -113,7 +121,7 @@ python3 main.py --m 3 --n 3 --k 3 --a 2 --b 3
 ## Project Structure
 
 ```text
-board-game-solver/
+UCU-board-game-solver/
 ├── main.py             # Main program
 ├── board.py            # Board creation and moves
 ├── game.py             # Console game
